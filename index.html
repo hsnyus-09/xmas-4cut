@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#960818" />
+    <title>Merry Christmas — 크리스마스 네컷</title>
+    <meta
+      name="description"
+      content="크리스마스의 설렘을 네 컷에 담아보세요. 카메라나 앨범 사진으로 나만의 포토 스트립을 만들고 저장하세요."
+    />
+    <link rel="icon" href="assets/holly.svg" />
+    <link rel="preload" href="assets/greatvibes.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+      <symbol id="camera" viewBox="0 0 24 24">
+        <path
+          d="M3.8 6.75h3L8.6 4h6.8l1.8 2.75h3a2.3 2.3 0 0 1 2.3 2.3v9a2.3 2.3 0 0 1-2.3 2.3H3.8a2.3 2.3 0 0 1-2.3-2.3v-9a2.3 2.3 0 0 1 2.3-2.3Z"
+        />
+        <circle cx="12" cy="13.3" r="4.1" />
+        <path d="M18.8 9.8h.1" />
+      </symbol>
+      <symbol id="album" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="3" />
+        <circle cx="8.5" cy="8.5" r="1.5" />
+        <path d="m4 19 5-5 2.5 2.5L16 12l5 5" />
+      </symbol>
+      <symbol id="question" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5" />
+        <path d="M9.25 9a2.75 2.75 0 1 1 4 2.5Q12 12.2 12 13.6M12 17h.01" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+      <symbol id="back" viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M4 12h16" /></symbol>
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3" />
+      </symbol>
+      <symbol id="switch" viewBox="0 0 24 24">
+        <path d="M3 11a9 9 0 0 1 17-3m0-5v5h-5M21 13a9 9 0 0 1-17 3m0 5v-5h5" />
+      </symbol>
+      <symbol id="snowflake" viewBox="0 0 24 24">
+        <path
+          d="M12 1v22M9 3l3 3 3-3M9 21l3-3 3 3M2.5 6.5l19 11M2.5 17.5l19-11M3 10l4-1-1-4m12 14-1-4 4-1M3 14l4 1-1 4M18 5l-1 4 4 1"
+        />
+      </symbol>
+      <symbol id="spark" viewBox="0 0 32 44">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M16 0C17.7 16.9 19 19 32 22 19 24 18 27 16 44 14 27 13 24 0 22 13 19 14 16.9 16 0Z"
+        />
+      </symbol>
+    </svg>
+    <div id="snow" aria-hidden="true"></div>
+    <main>
+      <section id="home" aria-label="크리스마스 네컷">
+        <div class="stage">
+          <div class="intro">
+            <div class="eyebrow" lang="en"><i></i>Photo Booth<i></i></div>
+            <h1 lang="en">
+              <span>Merry</span> Christmas
+              <svg class="glint one"><use href="#spark" /></svg>
+              <svg class="glint two"><use href="#spark" /></svg>
+              <svg class="glint three"><use href="#spark" /></svg>
+              <svg class="glint four"><use href="#spark" /></svg>
+            </h1>
+            <p>크리스마스의 설렘을 네 컷에 담아보세요</p>
+          </div>
+          <div class="samples">
+            <div class="sample puppy">
+              <canvas id="puppy" role="img" aria-label="산타 모자를 쓴 강아지의 네컷 사진"></canvas>
+            </div>
+            <div class="sample kitten">
+              <canvas id="kitten" role="img" aria-label="빨간 목도리를 한 고양이의 네컷 사진"></canvas>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="primary" id="start">
+              <svg><use href="#camera" /></svg>촬영 시작하기
+            </button>
+            <button class="plain" id="import">
+              <svg><use href="#album" /></svg>앨범에서 선택하기
+            </button>
+          </div>
+        </div>
+        <footer>
+          <button class="plain" id="help">
+            <svg><use href="#question" /></svg>이용 방법
+          </button>
+          <span></span>
+          <button class="plain" id="snow-toggle" aria-pressed="true">
+            <svg><use href="#snowflake" /></svg>눈 효과
+          </button>
+        </footer>
+      </section>
+
+      <section id="studio" hidden>
+        <button id="leave" class="plain">
+          <svg><use href="#back" /></svg>처음으로
+        </button>
+        <div class="work">
+          <div class="capture">
+            <h2 tabindex="-1">Merry Christmas</h2>
+            <div id="finder">
+              <video muted playsinline autoplay></video>
+              <div id="still"></div>
+              <div class="status" role="status"></div>
+              <b class="counter" aria-live="assertive"></b>
+              <button id="flip" class="circle" aria-label="전후면 카메라 전환">
+                <svg><use href="#switch" /></svg>
+              </button>
+            </div>
+            <div id="slots" aria-label="네컷 사진"></div>
+            <p id="tip" aria-live="polite"></p>
+            <button class="plain" id="done" hidden>완성본 보기 →</button>
+            <div class="controls">
+              <select aria-label="컷당 타이머" id="timer">
+                <option value="3">3초</option>
+                <option value="5">5초</option>
+                <option value="10">10초</option>
+              </select>
+              <button class="primary" id="shoot">
+                <svg><use href="#camera" /></svg><span></span>
+              </button>
+              <button class="plain" id="add">
+                <svg><use href="#album" /></svg>사진 추가
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="review" hidden>
+        <button id="reset" class="plain">
+          <svg><use href="#back" /></svg>처음으로
+        </button>
+        <div class="work">
+          <div class="proof">
+            <canvas id="print" role="img" aria-label="완성된 네컷 사진"></canvas>
+          </div>
+          <div class="settings">
+            <h2 tabindex="-1">Merry Christmas</h2>
+            <p>마음에 드는 프레임을 골라보세요</p>
+            <div class="colors" role="group" aria-label="프레임 색상"></div>
+            <label><input type="checkbox" id="date" checked />촬영 날짜 표시</label>
+            <button class="primary" id="save">
+              <svg><use href="#download" /></svg>네컷 저장하기
+            </button>
+            <button class="plain" id="change">
+              <svg><use href="#switch" /></svg>사진 바꾸기
+            </button>
+            <div id="notice" role="status"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <dialog aria-labelledby="dialog-title">
+      <button id="close-dialog" class="circle" aria-label="닫기">
+        <svg><use href="#close" /></svg>
+      </button>
+      <h2 id="dialog-title"></h2>
+      <ol id="steps">
+        <li>카메라를 허용하고 타이머를 고르세요. 촬영 버튼을 누르면 네 장을 연속으로 찍어요.</li>
+        <li>앨범에서 사진을 골라도 돼요. 바꾸고 싶은 컷은 작은 사진을 눌러 다시 찍거나 교체하세요.</li>
+        <li>프레임 색을 고르고 완성된 네컷을 PNG로 저장하세요.</li>
+      </ol>
+      <p id="message"></p>
+      <button id="confirm" class="primary"></button>
+    </dialog>
+    <input id="files" type="file" multiple accept="image/*" hidden />
+  </body>
+</html>
